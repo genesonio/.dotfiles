@@ -273,8 +273,13 @@ sshkey() {
 }
 
 dot() {
-    cd ~/.dotfiles
-    nvim .
+    tmux has-session -t dot 2>/dev/null || tmux new-session -d -s dot -c ~/.dotfiles
+    # detaching from inside a pane would leave this shell running in the old session, so switch instead
+    if [ -n "$TMUX" ]; then
+        tmux switch-client -t dot
+    else
+        tmux attach -t dot
+    fi
 }
 
 git() {
