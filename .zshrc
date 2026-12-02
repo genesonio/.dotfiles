@@ -250,6 +250,28 @@ jcurl() {
 alias lrn='ssh-add ~/.ssh/learnistic'
 alias pvt='ssh-add ~/.ssh/id_ed25519'
 
+# which key authenticates: `sshkey` in a git repo checks its remote, `sshkey user@host` a server
+sshkey() {
+    local target=${1:-$(command git remote get-url origin 2>/dev/null)}
+    [[ -n $target ]] || { echo "usage: sshkey [user@host]  (or run it inside a git repo)"; return 1 }
+    [[ $target == http* ]] && { echo "$target uses https, not ssh"; return 1 }
+    target=${${target#ssh://}%%[:/]*}
+
+    # github closes the session itself and only greets ("Hi <user>!") when no command is given
+    local -a cmd=(true)
+    [[ $(ssh -G "$target" 2>/dev/null | awk '$1 == "hostname" {print $2}') == github.com ]] && cmd=()
+    local out=$(ssh -v -T -o BatchMode=yes -o ConnectTimeout=8 "$target" $cmd 2>&1 </dev/null)
+    local fp=$(print -r -- "$out" | grep -o 'Server accepts key: .*' | grep -o 'SHA256:[^ ]*')
+    [[ -n $fp ]] || { echo "$target: no key accepted (run lrn/pvt first, or it wants a password)"; return 1 }
+
+    local pub key=$fp
+    for pub in ~/.ssh/*.pub; do
+        [[ $(ssh-keygen -lf "$pub" | awk '{print $2}') == $fp ]] && key=${pub%.pub}
+    done
+    echo "$target -> ${key/#$HOME/~}"
+    print -r -- "$out" | grep -o 'Hi [^!]*!'
+}
+
 dot() {
     cd ~/.dotfiles
     nvim .

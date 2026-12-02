@@ -1,7 +1,12 @@
--- Neovim 0.10+ has built-in commenting (gc / gcc). This plugin just makes it
--- pick the right commentstring inside embedded languages, e.g. {/* */} in JSX.
 return {
-  "JoosepAlviste/nvim-ts-context-commentstring",
+  "numToStr/Comment.nvim",
   event = "VeryLazy",
-  opts = {},
+  dependencies = {
+    { "JoosepAlviste/nvim-ts-context-commentstring", opts = { enable_autocmd = false } },
+  },
+  config = function()
+    require("Comment").setup({
+      pre_hook = require("ts_context_commentstring.integrations.comment_nvim").create_pre_hook(),
+    })
+  end,
 }
