@@ -1,0 +1,11 @@
+#!/bin/sh
+# paused dunst would queue these and flush them all on unpause
+dunstctl is-paused | grep -q true && exit 0
+
+out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+vol=$(echo "$out" | awk '{print int($2 * 100 + 0.5)}')
+case $out in
+  *MUTED*) icon=audio-volume-muted; text=Muted ;;
+  *)       icon=audio-volume-high;  text="$vol%" ;;
+esac
+exec dunstify -a volume-osd -u low -i "$icon" -h string:x-dunst-stack-tag:volume -h "int:value:$vol" Volume "$text"

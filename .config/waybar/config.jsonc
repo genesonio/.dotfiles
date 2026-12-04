@@ -99,11 +99,13 @@
   },
 
   "custom/notifications": {
-    "exec": "dunstctl is-paused | grep -q true && i='󰂛' || i='󰂚'; printf '{\"text\":\"%s\",\"tooltip\":\"Sound %s%% (scroll to change)\"}\\n' \"$i\" \"$(cat ~/.local/state/notify-volume 2>/dev/null || echo 100)\"",
+    "exec": "n=$(dunstctl count waiting); dunstctl is-paused | grep -q true && i=\"󰂛 $n\" || i='󰂚'; i=${i% 0}; printf '{\"text\":\"%s\",\"tooltip\":\"Sound %s%% (scroll to change, right-click reopens last)\"}\\n' \"$i\" \"$(cat ~/.local/state/notify-volume 2>/dev/null || echo 100)\"",
     "return-type": "json",
-    "interval": "once",
+    // polls so the held-notification count updates while paused
+    "interval": 5,
     "signal": 8,
     "on-click": "dunstctl set-paused toggle && pkill -RTMIN+8 waybar",
+    "on-click-right": "dunstctl history-pop",
     "on-scroll-up": "~/.config/dunst/notify-sound up",
     "on-scroll-down": "~/.config/dunst/notify-sound down"
   },
