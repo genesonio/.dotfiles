@@ -47,6 +47,7 @@ button {
   color: #7DCFFF;
 }
 
+#privacy,
 #pulseaudio,
 #custom-music,
 #network,
@@ -82,5 +83,19 @@ button {
 
 #custom-music.paused {
   color: #565f89;
+}
+
+#cpu.warning,
+#memory.warning {
+  color: #e0af68;
+}
+
+#cpu.critical,
+#memory.critical {
+  color: #f7768e;
+}
+
+#privacy-item {
+  color: #f7768e;
 }
 

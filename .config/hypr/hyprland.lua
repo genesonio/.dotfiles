@@ -33,6 +33,8 @@ hl.config({
     decoration = {
         rounding       = 5,
         rounding_power = 2,
+        dim_inactive   = true,
+        dim_strength   = 0.1,
         shadow = {
             enabled      = true,
             range        = 4,
@@ -100,9 +102,7 @@ hl.animation({ leaf = "layersIn",      enabled = true,  speed = 1, bezier = "eas
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1, bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = false })
-hl.animation({ leaf = "workspacesOut", enabled = false })
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.5, bezier = "easeOutQuint", style = "slidefade 15%" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 1, bezier = "quick" })
 
 local mainMod = "SUPER"
