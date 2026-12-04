@@ -60,7 +60,7 @@ git -C "$DOTFILES" config core.hooksPath .githooks
 echo "==> Seeding vicinae settings and web search shortcuts (vicinae rewrites both, so they are copied, not stowed)"
 [ -f "$HOME/.config/vicinae/settings.json" ] || printf '{\n  "imports": ["./dotfiles.jsonc"]\n}\n' > "$HOME/.config/vicinae/settings.json"
 mkdir -p "$HOME/.local/share/vicinae/shortcuts"
-cp -n "$DOTFILES/scripts/vicinae-shortcuts.json" "$HOME/.local/share/vicinae/shortcuts/shortcuts.json"
+cp -n "$DOTFILES/setup/vicinae-shortcuts.json" "$HOME/.local/share/vicinae/shortcuts/shortcuts.json"
 
 echo "==> Dark mode for GTK, Electron, Flatpak apps and websites (via xdg-desktop-portal)"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark

@@ -25,7 +25,7 @@ hypr_verify() {
   return 1
 }
 
-check "shellcheck" shellcheck scripts/*.sh .scripts/* .githooks/* .config/waybar/scripts/*.sh
+check "shellcheck" shellcheck setup/*.sh .scripts/* .githooks/* .config/waybar/scripts/*.sh
 check "zsh syntax" zsh -n .zshrc
 check "hyprland.lua" hypr_verify
 

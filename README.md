@@ -6,7 +6,7 @@ Arch Linux + Hyprland (uwsm session), zsh, tmux, Neovim, kitty. Files are linked
 
 ```sh
 git clone git@github.com:genesonio/.dotfiles.git ~/.dotfiles
-~/.dotfiles/scripts/install_tools.sh
+~/.dotfiles/setup/install_tools.sh
 ```
 
 The script installs everything from pacman, adds Flathub, stows the dotfiles, copies `etc/` into `/etc`,
@@ -20,9 +20,10 @@ Log out and back in when it finishes.
 | `.config/hypr/` | Hyprland (`hyprland.lua`), hypridle, hyprlock, hyprpaper |
 | `.config/waybar/`, `.config/vicinae/`, `.config/kitty/` | Bar, launcher, terminal |
 | `.config/nvim/` | Neovim (lazy.nvim, `lazy-lock.json` pins plugins) |
+| `.config/dunst/`, `.config/fontconfig/`, `.config/uwsm/`, `.config/starship.toml` | Notifications, fonts, session env, prompt |
 | `.zshrc`, `.tmux.conf`, `.scripts/` | Shell, tmux and the tmux session pickers |
 | `etc/` | System files copied to `/etc` (SDDM autologin, v4l2loopback, zram, journald) — not stowed |
-| `scripts/` | `install_tools.sh`, `check.sh` — not stowed |
+| `setup/` | `install_tools.sh`, `check.sh`, vicinae shortcuts seed — not stowed |
 
 Session daemons (waybar, hyprpaper, hypridle, polkit agent) are systemd user services started by
 `graphical-session.target`; restart one with `systemctl --user restart <name>`.
@@ -35,5 +36,5 @@ Session daemons (waybar, hyprpaper, hypridle, polkit agent) are systemd user ser
 
 ## Checks
 
-`scripts/check.sh` runs shellcheck, `zsh -n` and `Hyprland --verify-config`. It runs as a pre-commit hook
+`setup/check.sh` runs shellcheck, `zsh -n` and `Hyprland --verify-config`. It runs as a pre-commit hook
 (`core.hooksPath = .githooks`, set by the install script).

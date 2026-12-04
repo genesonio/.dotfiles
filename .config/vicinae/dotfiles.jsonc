@@ -21,7 +21,7 @@
 
   "fallbacks": ["shortcuts:google", "files:search"],
 
-  // ids match scripts/vicinae-shortcuts.json
+  // ids match setup/vicinae-shortcuts.json
   "providers": {
     "shortcuts": {
       "entrypoints": {
